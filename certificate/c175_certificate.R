@@ -40,8 +40,14 @@ c175_config <- list(
 .c175 <- new.env()
 
 .c175_user <- function() {
+  ## JupyterHub sets JUPYTERHUB_USER, but RStudio sessions on
+  ## DataHub may not see it; the server (pod) is named
+  ## "jupyter-<user>", so fall back to that.
   u <- Sys.getenv("JUPYTERHUB_USER")
-  if (u == "") "NOT-ON-DATAHUB" else u
+  if (nzchar(u)) return(u)
+  host <- Sys.info()[["nodename"]]
+  if (grepl("^jupyter-", host)) return(sub("^jupyter-", "", host))
+  paste0("NOT-ON-DATAHUB (", host, ")")
 }
 
 .c175_now <- function() format(Sys.time(), "%Y-%m-%d %H:%M:%S %Z")
@@ -106,8 +112,10 @@ c175_config <- list(
                     md5 = fp[["md5"]], bytes = fp[["bytes"]],
                     detail = detail)
   log <- file.path(c175_config$log_dir, paste0(lab, "_log.csv"))
+  if (!file.exists(log))
+    write.table(row[0, ], log, sep = ",", row.names = FALSE)
   write.table(row, log, sep = ",", row.names = FALSE,
-              col.names = !file.exists(log), append = TRUE)
+              col.names = FALSE, append = TRUE)
   sent <- .c175_send_form(row$user, paste(lab, event, mode),
                           detail, fp[["md5"]])
   invisible(list(row = row, sent = sent, log = log))
