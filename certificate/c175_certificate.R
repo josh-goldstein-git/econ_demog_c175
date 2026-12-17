@@ -205,6 +205,9 @@ url_or_file <- function(x) {
            max(bytes, na.rm = TRUE), " bytes")
   last_row <- d[which.max(d$epoch), ]
   status <- if (length(warnings)) "WARNINGS (see above)" else "OK"
+  quiz <- if (exists("tot", envir = globalenv()))
+    paste("  Quiz checks passed:", get("tot", envir = globalenv()))
+  else character(0)
   c("",
     strrep("=", 60),
     paste("  C175 WORK CERTIFICATE --", lab),
@@ -220,5 +223,6 @@ url_or_file <- function(x) {
     paste("  File fingerprint: ", substr(last_row$md5, 1, 12)),
     paste("  Record to staff:  ", sent),
     paste("  Integrity:        ", status),
+    quiz,
     strrep("=", 60))
 }
