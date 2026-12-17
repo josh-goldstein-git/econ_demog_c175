@@ -46,7 +46,10 @@ c175_config <- list(
   u <- Sys.getenv("JUPYTERHUB_USER")
   if (nzchar(u)) return(u)
   host <- Sys.info()[["nodename"]]
-  if (grepl("^jupyter-", host)) return(sub("^jupyter-", "", host))
+  ## e.g. "jupyter-josh-goldstein---ff5d2212": drop prefix and
+  ## the hash suffix that JupyterHub adds to make names safe.
+  if (grepl("^jupyter-", host))
+    return(sub("---[0-9a-f]{8}$", "", sub("^jupyter-", "", host)))
   paste0("NOT-ON-DATAHUB (", host, ")")
 }
 
