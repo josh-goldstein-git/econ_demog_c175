@@ -22,6 +22,10 @@ c175_sign_in("lab_00")
 # leave this chunk as-is
 tot = 0
 answer.key = "eJytlD9v2zAQxfd8ikOW2IDBSCc7jQN0SNuhQ1GgQfaAki42EYZ0+Eeuvn0pipEtdvUi4Mzjw/3eO5p9KP9ekylZCV8hfK+YUNYZ3zihlR1/vn6ig+QNgdsT/H6Eo3B76LU3wJU9koEFsR1bwc3jDQgFH147ssvrK9ZoY6hxbGxLYt/DwV4ol8pfWr8Bd1G749IT6Fdota+lULsXJ94JDia0Uwu81h2xcJ3+hnkUH0ZMKlLvFri8LVhRgrBDp3dwt2UV9MSNfYjyxsuo/qUYRCZyjOSYk+MlyaPYt4k8lj9EJ9pRGgtcT9AQoes+npTbu8385D8DRrHZ5WCBUB0ZS7IP9umDNkMvl+A0mFWYvoXgFQ6GFduTY8jwzBqM3mK+FHjJpcD5UqTy2fQwRgq3cdD1oPGUoWOe/dA2odyz7Rj+jAgjEeZEFwwb52Gn8o/nrfGHGFGY8ZToUTR5pOnK81FPfRYcfwt7EuO1EW6VQDf3IyYstImmrZMXyzPwKlpV5VFWl4wyiX2Cp/Inl920l+Gdc1C0C5hdeI/chc9gR8q6jS+i/dx9XlstvTv7XzCZU1W+AcXmtAFlNS3AP68uhQk="
+if (!requireNamespace("quizify", quietly = TRUE)) {
+  ## first time only: install the quiz package from GitHub
+  devtools::install_github("josh-goldstein-git/quizify")
+}
 library(quizify)
 source.coded.txt(answer.key)
 ```
